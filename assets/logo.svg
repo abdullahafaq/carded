@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="t">
+  <title id="t">carded</title>
+  <path fill="#FFC53D" fill-rule="evenodd" d="M18 6h28a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8Zm8 7a2.5 2.5 0 0 0 0 5h12a2.5 2.5 0 0 0 0-5H26Z"/>
+  <path stroke="#14161A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="m21 37.5 7.5 7.5L43.5 30"/>
+</svg>
