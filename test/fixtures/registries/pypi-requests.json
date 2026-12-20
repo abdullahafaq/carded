@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "requests",
+    "version": "2.34.2",
+    "summary": "Python HTTP for Humans.",
+    "home_page": null,
+    "project_urls": {
+      "Documentation": "https://requests.readthedocs.io",
+      "Source": "https://github.com/psf/requests"
+    },
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "releases": {
+    "0.0.1": [],
+    "0.2.0": [
+      {
+        "filename": "requests-0.2.0.tar.gz",
+        "packagetype": "sdist",
+        "upload_time": "2011-02-14T08:49:42",
+        "upload_time_iso_8601": "2011-02-14T08:49:42.641660Z",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ],
+    "2.32.0": [
+      {
+        "filename": "requests-2.32.0-py3-none-any.whl",
+        "packagetype": "bdist_wheel",
+        "upload_time": "2024-05-20T16:08:19",
+        "upload_time_iso_8601": "2024-05-20T16:08:19.530618Z",
+        "yanked": true,
+        "yanked_reason": "Yanked due to conflicts with CVE-2024-35195 mitigation"
+      },
+      {
+        "filename": "requests-2.32.0.tar.gz",
+        "packagetype": "sdist",
+        "upload_time": "2024-05-20T16:11:48",
+        "upload_time_iso_8601": "2024-05-20T16:11:48.306524Z",
+        "yanked": true,
+        "yanked_reason": "Yanked due to conflicts with CVE-2024-35195 mitigation"
+      }
+    ],
+    "2.34.2": [
+      {
+        "filename": "requests-2.34.2-py3-none-any.whl",
+        "packagetype": "bdist_wheel",
+        "upload_time": "2026-05-14T19:25:26",
+        "upload_time_iso_8601": "2026-05-14T19:25:26.443000Z",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "filename": "requests-2.34.2.tar.gz",
+        "packagetype": "sdist",
+        "upload_time": "2026-05-14T19:25:27",
+        "upload_time_iso_8601": "2026-05-14T19:25:27.735762Z",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ]
+  },
+  "urls": [
+    {
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "packagetype": "bdist_wheel",
+      "upload_time": "2026-05-14T19:25:26",
+      "upload_time_iso_8601": "2026-05-14T19:25:26.443000Z",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "filename": "requests-2.34.2.tar.gz",
+      "packagetype": "sdist",
+      "upload_time": "2026-05-14T19:25:27",
+      "upload_time_iso_8601": "2026-05-14T19:25:27.735762Z",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ]
+}
