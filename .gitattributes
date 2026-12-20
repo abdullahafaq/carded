@@ -1,0 +1,10 @@
+# Keep line endings consistent across macOS, Linux and Windows.
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.ico binary
+
+# Generated popular-package lists: collapsed in diffs, left out of language stats.
+src/data/popular-*.ts linguist-generated=true

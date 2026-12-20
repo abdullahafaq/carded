@@ -1,0 +1,60 @@
+{
+  "name": "carded",
+  "version": "0.1.0",
+  "description": "Every package gets carded at the door. Catches made-up, lookalike and brand-new packages on npm and PyPI before you install them.",
+  "keywords": [
+    "slopsquatting",
+    "typosquatting",
+    "supply-chain-security",
+    "hallucinated-packages",
+    "ai-coding",
+    "claude-code",
+    "npm",
+    "pypi",
+    "security",
+    "cli"
+  ],
+  "homepage": "https://github.com/abdullahafaq/carded#readme",
+  "bugs": "https://github.com/abdullahafaq/carded/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdullahafaq/carded.git"
+  },
+  "license": "MIT",
+  "author": "Abdullah Afaq",
+  "type": "module",
+  "bin": {
+    "carded": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "update-data": "node scripts/update-popular.mjs",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.10.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
