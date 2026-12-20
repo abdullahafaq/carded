@@ -1,0 +1,67 @@
+name: carded let a bad package through
+description: A made-up, lookalike, malicious or otherwise sketchy package passed the check.
+labels: [missed-package]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Every miss makes the rules better.
+
+        If the package is actively malicious, please also report it to the registry so it gets taken down:
+        npm at https://www.npmjs.com/support and PyPI at https://pypi.org/security/
+
+        Please do not paste install commands that would run malware. The name is enough.
+  - type: dropdown
+    id: ecosystem
+    attributes:
+      label: Registry
+      options:
+        - npm
+        - PyPI
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Package name
+      placeholder: reqeusts
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong with it
+      options:
+        - It is a lookalike of a popular package (typo, extra word, swapped separator)
+        - It was made up by an AI assistant and then registered by someone
+        - It contains malware or runs something nasty on install
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: The real package it imitates
+      description: If it is a lookalike, which package was it trying to be?
+      placeholder: requests
+  - type: textarea
+    id: output
+    attributes:
+      label: carded output
+      description: Paste what carded printed for this package.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Where did you come across it? Links to advisories, write-ups or the AI chat that suggested it all help.
+  - type: input
+    id: version
+    attributes:
+      label: carded version
+      description: Run `carded --version`.
+      placeholder: 0.1.0
+    validations:
+      required: true

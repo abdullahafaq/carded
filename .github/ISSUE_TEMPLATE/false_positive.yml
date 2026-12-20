@@ -1,0 +1,59 @@
+name: carded flagged a real package
+description: A legit package got a warning or got blocked.
+labels: [false-positive]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        False positives are bugs. If carded cries wolf, people stop listening to it, so these get looked at first.
+
+        Need to get unblocked right now? Add the name to `ignore` in `.carded.json`, or pass `--ignore <name>`.
+  - type: dropdown
+    id: ecosystem
+    attributes:
+      label: Registry
+      options:
+        - npm
+        - PyPI
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Package name
+      description: Exactly as you wrote it, with the version if you pinned one.
+      placeholder: left-pad@1.3.0
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Which rule flagged it
+      description: The rule ID from the report, like CD002 or CD003.
+      placeholder: CD002
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: carded output
+      description: Paste what carded printed for this package.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: why-legit
+    attributes:
+      label: Why it is legit
+      description: Link to the registry page, the source repo, or anything else that shows it is the real thing.
+      placeholder: It is the official SDK for ..., published by the same org as ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: carded version
+      description: Run `carded --version`.
+      placeholder: 0.1.0
+    validations:
+      required: true

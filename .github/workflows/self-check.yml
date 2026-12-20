@@ -1,0 +1,31 @@
+name: Self-check
+
+# carded checks its own dependencies whenever they change.
+on:
+  pull_request:
+    paths:
+      - package.json
+      - action.yml
+      - .github/workflows/self-check.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  carded:
+    name: Check dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Run carded
+        uses: ./
+        with:
+          path: package.json
+          fail-on: block

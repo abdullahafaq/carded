@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest a new check, a new registry, an integration or anything else.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. carded tries to stay small, fast and dependency-free, so the problem matters more than the solution here.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+      placeholder: I use pnpm workspaces and carded does not ...
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+      description: How would you want it to work? Example commands or output help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you tried instead
+      description: Workarounds, other tools, or other ways this could work.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Want to build it?
+      options:
+        - label: I would like to open a pull request for this.

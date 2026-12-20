@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/abdullahafaq/carded/security/advisories/new
+    about: Found a security hole in carded itself? Report it privately here, not in a public issue.
+  - name: Read the docs
+    url: https://github.com/abdullahafaq/carded#readme
+    about: Setup, flags, config and the Claude Code hook are all covered in the README.

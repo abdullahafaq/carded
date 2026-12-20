@@ -1,0 +1,70 @@
+name: Bug report
+description: carded crashed, printed something wrong or did not behave like the docs say.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. The more exact you are, the faster this gets fixed.
+
+        If carded flagged a real package or let a bad one through, use those templates instead. They ask the right questions.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you run, and what went wrong?
+      placeholder: I ran `carded scan` in my project and it crashed with...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      placeholder: I expected it to list my dependencies and pass.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The exact command, and the manifest file if it matters. Trim it down to the smallest thing that still breaks.
+      placeholder: |
+        1. Create a package.json with ...
+        2. Run `npx carded scan`
+        3. See the error
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Paste the full output. Running with `--format json` helps if the problem is in the report.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: carded version
+      description: Run `carded --version`.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where were you running it?
+      options:
+        - Terminal
+        - GitHub Action
+        - Claude Code hook
+        - As a library
+        - Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and Node.js version
+      description: Run `node --version`.
+      placeholder: macOS 15, Node 22.12.0
+    validations:
+      required: true
