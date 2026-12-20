@@ -1,0 +1,14 @@
+{
+  "name": "carded",
+  "description": "carded for Claude Code: every package gets carded at the door.",
+  "owner": {
+    "name": "Abdullah Afaq"
+  },
+  "plugins": [
+    {
+      "name": "carded",
+      "source": "./",
+      "description": "Stops Claude from installing made-up, lookalike or brand-new npm and PyPI packages."
+    }
+  ]
+}

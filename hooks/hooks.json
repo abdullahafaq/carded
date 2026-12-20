@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$HOME\" && npx -y --registry=https://registry.npmjs.org/ carded@0.1.0 hook claude",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

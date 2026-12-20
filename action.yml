@@ -1,0 +1,123 @@
+name: carded
+description: Check every npm and PyPI dependency before it gets installed. Catches made-up, lookalike and brand-new packages.
+author: Abdullah Afaq
+
+branding:
+  icon: shield
+  color: yellow
+
+inputs:
+  path:
+    description: File or folder to scan. A folder is searched for package.json, requirements*.txt and pyproject.toml.
+    required: false
+    default: "."
+  recursive:
+    description: Set to "true" to look in subfolders too. node_modules, .venv, .git and friends are always skipped.
+    required: false
+    default: "false"
+  fail-on:
+    description: When to fail the step. "block" fails on blocked packages, "warn" also fails on warnings, "never" only reports. Leave it empty to use failOn from .carded.json, or "block" if that isn't set either.
+    required: false
+    default: ""
+  version:
+    description: Which carded version to install from npm, like "0.1.0" or "latest".
+    required: false
+    default: "latest"
+
+outputs:
+  exit-code:
+    description: The exit code carded finished with. 0 means nothing hit fail-on, 1 means something did, 2 means carded could not run.
+    value: ${{ steps.scan.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Check Node.js version
+      id: node
+      shell: bash
+      run: |
+        major="$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)"
+        if [ "$major" -ge 22 ]; then
+          echo "setup=false" >> "$GITHUB_OUTPUT"
+        else
+          echo "carded needs Node.js 22 or newer, found ${major}. Setting up Node.js 22."
+          echo "setup=true" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Set up Node.js
+      if: steps.node.outputs.setup == 'true'
+      uses: actions/setup-node@v7
+      with:
+        node-version: 22
+
+    - name: Scan dependencies
+      id: scan
+      shell: bash
+      env:
+        CARDED_PATH: ${{ inputs.path }}
+        CARDED_RECURSIVE: ${{ inputs.recursive }}
+        CARDED_FAIL_ON: ${{ inputs.fail-on }}
+        CARDED_VERSION: ${{ inputs.version }}
+        npm_config_update_notifier: "false"
+        npm_config_fund: "false"
+        npm_config_audit: "false"
+      run: |
+        set -uo pipefail
+
+        # Every way out of this step goes through here, so the exit-code output is always set.
+        finish() {
+          echo "exit-code=$1" >> "$GITHUB_OUTPUT"
+          exit "$1"
+        }
+
+        case "$CARDED_FAIL_ON" in
+          "" | block | warn | never) ;;
+          *)
+            echo "::error title=carded::fail-on must be block, warn, never or empty. Got: ${CARDED_FAIL_ON}"
+            finish 2
+            ;;
+        esac
+
+        if ! [[ "$CARDED_VERSION" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]*$ ]]; then
+          echo "::error title=carded::version must be a version number or a dist-tag like latest. Got: ${CARDED_VERSION}"
+          finish 2
+        fi
+
+        # Install carded outside the workspace, from the public registry, with no install
+        # scripts. A pull request can add an .npmrc that points npm at another registry.
+        # Running npm from $RUNNER_TEMP with an explicit --registry means that file is never read.
+        prefix="${RUNNER_TEMP}/carded"
+        if ! (cd "$RUNNER_TEMP" && npm install --prefix "$prefix" --no-save --ignore-scripts \
+          --registry=https://registry.npmjs.org/ "carded@${CARDED_VERSION}"); then
+          echo "::error title=carded::Couldn't install carded@${CARDED_VERSION} from npm."
+          finish 2
+        fi
+
+        cli="${prefix}/node_modules/carded/dist/cli.js"
+
+        args=(scan "$CARDED_PATH")
+        case "$CARDED_RECURSIVE" in
+          true | True | TRUE | yes | 1) args+=(--recursive) ;;
+        esac
+
+        # Only pass --fail-on when it's set, so failOn in .carded.json works in CI too.
+        if [ -n "$CARDED_FAIL_ON" ]; then
+          args+=(--fail-on "$CARDED_FAIL_ON")
+        fi
+
+        # One run: the colored report goes to the log, and the Markdown copy is
+        # appended to the job summary.
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          args+=(--markdown-file "$GITHUB_STEP_SUMMARY")
+        fi
+
+        FORCE_COLOR=1 node "$cli" "${args[@]}"
+        code=$?
+
+        case "$code" in
+          0) ;;
+          1) echo "::error title=carded::Some packages did not pass the check. See the report above or the job summary." ;;
+          *) echo "::error title=carded::carded could not finish the scan (exit code ${code})." ;;
+        esac
+
+        finish "$code"
