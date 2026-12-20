@@ -1,0 +1,37 @@
+{
+  "name": "demo-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dependencies": "echo this key is not a dependency section",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.59.0",
+    "express": "4.21.1",
+    "lodash": "=4.17.21",
+    "react": "^18.3.1",
+    "my-lodash": "npm:lodash@^4.17.0",
+    "@acme/ui": "workspace:*",
+    "local-utils": "file:../local-utils",
+    "linked-lib": "link:../linked-lib",
+    "forked-lib": "git+https://github.com/example/forked-lib.git#v1.0.0",
+    "gh-lib": "github:example/gh-lib",
+    "short-lib": "example/short-lib#v1.2.0",
+    "tarball-lib": "https://example.com/tarball-lib-1.0.0.tgz",
+    "jsr-lib": "jsr:@std/path@^1.0.0",
+    "next": "latest"
+  },
+  "devDependencies": {
+    "typescript": "~5.6.3",
+    "vitest": "v2.1.4",
+    "react": "^18.3.1",
+    "@types/node": ""
+  },
+  "peerDependencies": {
+    "react-dom": ">=18"
+  },
+  "optionalDependencies": {
+    "fsevents": "2.3.3"
+  }
+}

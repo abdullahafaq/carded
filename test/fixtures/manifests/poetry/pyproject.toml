@@ -1,0 +1,37 @@
+[tool.poetry]
+name = "poetry-demo"
+version = "0.1.0"
+description = "Poetry demo"
+authors = ["Someone <someone@example.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+requests = "^2.32.3"
+pendulum = { version = "2.1.2", extras = ["test"] }
+"zope.interface" = "6.4"
+local-lib = { path = "../local-lib", develop = true }
+forked = { git = "https://github.com/example/forked.git", branch = "main" }
+remote-wheel = { url = "https://example.com/remote_wheel-1.0-py3-none-any.whl" }
+numpy = [
+  { version = "<1.25", python = "<3.9" },
+  { version = "^1.26", python = ">=3.9" },
+]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3"
+ruff = '0.7.2'
+
+[tool.poetry.dev-dependencies]
+mypy = "*"
+
+[tool.poetry.dependencies.httpx]
+version = ">=0.27"
+extras = ["http2"]
+
+[[tool.poetry.source]]
+name = "private"
+url = "https://pypi.example.com/simple"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

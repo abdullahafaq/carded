@@ -1,0 +1,25 @@
+# Core runtime deps
+requests[socks, security] >= 2.31.0 ; python_version >= "3.8"  # http client
+Django==5.1.3
+numpy==1.26.*
+flask~=3.0
+
+-r requirements-dev.txt
+--index-url https://pypi.org/simple
+-e git+https://github.com/example/editable.git#egg=editable
+./vendor/local-package
+git+https://github.com/example/vcs-package.git@main
+private-pkg @ https://example.com/private-pkg-1.0.tar.gz
+cryptography==43.0.3 \
+    --hash=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa \
+    --hash=sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+pydantic \
+  >=2.9,<3
+
+   urllib3 != 2.0.0, >= 1.26   
+SQLAlchemy===2.0.36
+uvicorn[standard]
+black ; extra == "dev"
+https://example.com/packages/thing-1.0-py3-none-any.whl
+some_pkg-1.0-py3-none-any.whl
+Django==5.1.3
