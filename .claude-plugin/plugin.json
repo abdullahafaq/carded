@@ -9,12 +9,5 @@
   "homepage": "https://github.com/abdullahafaq/carded",
   "repository": "https://github.com/abdullahafaq/carded",
   "license": "MIT",
-  "keywords": [
-    "security",
-    "supply-chain",
-    "slopsquatting",
-    "npm",
-    "pypi",
-    "hooks"
-  ]
+  "keywords": ["security", "supply-chain", "slopsquatting", "npm", "pypi", "hooks"]
 }
